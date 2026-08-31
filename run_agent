@@ -1,0 +1,42 @@
+import json
+from agent import Agent
+
+
+catalog = {}
+
+with open("data/catalog.jsonl", "r", encoding="utf-8") as file:
+    for line in file:
+        product = json.loads(line)
+        catalog[str(product["parent_asin"])] = product.get("title", "Unknown product")
+
+
+agent = Agent("data/catalog.jsonl")
+agent.reset("example-session", {})
+
+
+for turn in range(1, 11):
+    message = input(f"\nYou ({turn}/10): ")
+
+    result = agent.respond(
+        "example-session",
+        message,
+        turn=turn,
+        top_k=5,
+    )
+
+    print(f"\nAgent: {result['message']}")
+
+    if result["recommendations"]:
+        print("\nRECOMMENDATIONS:")
+
+        for i, recommendation in enumerate(result["recommendations"], start=1):
+            asin = recommendation["parent_asin"]
+            title = catalog.get(asin, "Unknown product")
+
+            print(f"│ {i}. {title}")
+            print(f"│    ASIN: {asin}")
+
+    else:
+        print("\nNo recommendations found.")
+
+print("\nSession ended after 10 turns.")

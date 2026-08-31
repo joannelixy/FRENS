@@ -29,6 +29,7 @@ harness — both are organizer-owned and provided separately outside
 this repository.
 
 **Evaluation harness:** https://github.com/TechJam2026/techjam-conversational-search
+
 **Product catalog:** https://github.com/TechJam2026/techjam-conversational-search/releases/tag/participant-kit 
 
 `agent.py`'s `Agent` class defaults to `data/catalog.jsonl` as the catalog
@@ -57,6 +58,10 @@ set and prints the scoring JSON. Expected output on the current `agent.py`:
 (Exact evaluator invocation/flags may differ slightly depending on how the
 organizer packages `evaluator/` for you — check its own `--help` output if
 the command above doesn't match.)
+
+### Running The Agent Manually Via A CLI
+`run_agent.py` is a Command-Line Interface (CLI).
+With `run_agent.py` in the same directory as the agent, run the former file. It will simulate an actual conversation with our written agent by receiving your user input, and generating recommendations turn by turn, demonstrating its functionality beyond the statistics that the evaluator shows. 
 
 
 ## Limitations & What We'd Improve With More Time 
@@ -312,6 +317,7 @@ This implementation was developed as a team project.
 * Implemented the clarification-question policy.
 * Implemented recovery from clarification deflection.
 * Tested and refined the overall agent behaviour.
+* Development of README
 
 **[Lee Zhao Kai Damien]**
 
@@ -319,19 +325,30 @@ This implementation was developed as a team project.
 * Implemented the SQLite FTS5 product index.
 * Implemented BM25-based candidate retrieval and ranking.
 * Tested and refined the overall agent behaviour.
+* Implemented functioning CLI `run_agent.py`
+* Development of README
 
 **[Feliciano Margaret Elisha Fontanilla]**
 
-* Worked on the video.
+* Development of code rationale
+* Framed project narrative  and details
+* Recording of demonstration video
+* Maintained project documentation
 
 **[Katharina Juliani]**
 
-* Worked on the video.
+* Drafted code architecture
+* Drafted alternative system architecture
+* Development of code rationale
+* Maintained project documentation
+
 
 **[Rochelle Lim Siying]**
 
-* Edited DevPost page and worked on project details.
-* Worked on the video.
+* Development of code rationale for Devpost
+* Framed project narrative and details
+* Recording of demonstration video
+* Maintained project documentation
 
 Claude AI was used to ideate and iterate on the agent design, in addition to refining and formatting the final code for readability and submission. 
 
