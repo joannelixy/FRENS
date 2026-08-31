@@ -10,8 +10,8 @@ The implementation is fully offline and has no LLM dependency. Product search is
 
 ## Setup & Installation Instructions
 
-Requirements: **Python 3.10+**. No third-party packages — `requirements.txt`
-is present for completeness but has nothing to install.
+Requirements: **Python 3.10+**
+Python must have SQLite compiled with **FTS5 support**, since the agent creates an FTS5 virtual table during startup.
 
 ```bash
 git clone <this-repo-url>
@@ -64,87 +64,6 @@ the command above doesn't match.)
 ### Running The Agent Manually Via A CLI
 `run_agent.py` is a Command-Line Interface (CLI).
 With `run_agent.py` in the same directory as the agent, run the former file. It will simulate an actual conversation with our written agent by receiving your user input, and generating recommendations turn by turn, demonstrating its functionality beyond the statistics that the evaluator shows. 
-
-
-## Limitations & What We'd Improve With More Time 
-
-### Main features
-
-* **Multi-turn conversational state**
-
-  * User requirements are accumulated across turns.
-  * Up to 40 unique search terms are retained.
-  * Each session maintains its own state.
-
-* **Full-text product retrieval**
-
-  * Product titles, categories, features, details, store information, and descriptions are indexed.
-  * SQLite FTS5 with Unicode-aware tokenization is used for retrieval.
-
-* **BM25 relevance ranking**
-
-  * Search results are ranked using SQLite's `bm25()` scoring function.
-  * Different product fields are given different weights, with the title receiving the strongest weight.
-
-* **Budget extraction**
-
-  * The agent recognises common budget expressions such as `under $50`, `up to $100`, `budget 80`, and `$30`.
-  * Products within the user's budget are prioritised over products exceeding it.
-
-* **Active clarification**
-
-  * The agent asks about attributes such as category, material, colour, budget, size, style, use case, features, and brand.
-  * Clarification follows a fixed priority order and stops after turn 7, allowing later turns to focus on producing best-effort recommendations.
-
-* **Handling clarification deflection**
-
-  * If the user explicitly indicates that they have no preference and asks the agent to use its judgement, the previously asked attribute can be asked again rather than being permanently marked as answered.
-
----
-
-## Setup and Installation
-
-### Requirements
-
-The implementation uses Python's standard library. No external Python packages or API keys are required.
-
-Python must have SQLite compiled with **FTS5 support**, since the agent creates an FTS5 virtual table during startup.
-
-### Project structure
-
-The expected catalogue location is:
-
-```text
-project/
-├── ref-agent.py
-└── data/
-    └── catalog.jsonl
-```
-
-The agent defaults to loading:
-
-```text
-data/catalog.jsonl
-```
-
-but a different catalogue path can be supplied when constructing the `Agent`.
-
-### Installing
-
-Clone or copy the project into a local directory and ensure that the product catalogue is available at `data/catalog.jsonl`.
-
-No `pip install` step is necessary for the agent itself because it only uses Python's standard library.
-
-For example:
-
-```bash
-python --version
-python ref-agent.py
-```
-
-> Note: `ref-agent.py` contains the agent implementation itself. A separate driver/evaluation script may be required to instantiate the agent and conduct a conversation, depending on the evaluation environment.
-
----
 
 ## How the Agent Works
 
@@ -240,7 +159,6 @@ If recommendations are already available, the response combines the recommendati
 
 Otherwise, it simply asks the relevant question.
 
----
 
 ## Limitations and Future Improvements
 
@@ -305,7 +223,6 @@ The current implementation does not update its ranking strategy based on user fe
 
 **Improvement:** Track clicks, selections, skips, and explicit feedback to evaluate and eventually improve the ranking policy.
 
----
 
 ## Team Member Contributions
 
@@ -354,7 +271,7 @@ This implementation was developed as a team project.
 
 Claude AI was used to ideate and iterate on the agent design, in addition to refining and formatting the final code for readability and submission. 
 
----
+
 
 ## Summary
 
