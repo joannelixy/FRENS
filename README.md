@@ -330,7 +330,8 @@ This implementation was developed as a team project.
 
 **[Rochelle Lim Siying]**
 
-* Edited DevPost page.
+* Edited DevPost page and worked on project details.
+* Worked on the video.
 
 Claude AI was used to ideate and iterate on the agent design, in addition to refining and formatting the final code for readability and submission. 
 
