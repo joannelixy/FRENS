@@ -37,6 +37,8 @@ path (configurable via the constructor if placed elsewhere).
 
 ### Reproducing the results
 
+Following the organizer's setup process and complete set up of the evaluator and catalog.Replace the default `agent.py` in the `starter` folder with the one provided in the FRENS repo, and move `run_agent.py` () to the same directory.
+
 With the organizer's `evaluator/` and `data/catalog.jsonl` in place:
 
 ```bash
